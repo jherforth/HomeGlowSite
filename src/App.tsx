@@ -229,7 +229,9 @@ const App = () => {
                 </p>
                 <div className="flex flex-col sm:flex-row items-center gap-4">
                   <a 
-                    href="#why" 
+                    href="https://github.com/jherforth/HomeGlow/blob/main/docs/guides/first-time-setup.md" 
+                    target="_blank"
+                    rel="noreferrer"
                     className="w-full sm:w-auto bg-gradient-to-br from-blue-800 to-blue-950 hover:from-blue-900 hover:to-black text-white px-8 py-4 rounded-2xl text-lg font-bold transition-all shadow-xl shadow-blue-900/20 hover:shadow-blue-900/30 flex items-center justify-center gap-2 group"
                   >
                     Get Started Free <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -243,6 +245,13 @@ const App = () => {
                     <Github className="w-5 h-5" /> Star on GitHub
                   </a>
                 </div>
+                <p className="mt-5 text-zinc-500">
+                  Not ready to install anything?{' '}
+                  <a href="https://demo.homeglow.dev" target="_blank" rel="noreferrer" className="font-semibold text-blue-800 hover:text-blue-950 underline underline-offset-4">
+                    Try the live demo first
+                  </a>{' '}
+                  — it's a sample household you can tap around in.
+                </p>
                 
                 {/* 
                 <div className="mt-12 flex items-center gap-6 text-zinc-400">
@@ -415,6 +424,17 @@ const App = () => {
             <p className="mt-12 text-center text-zinc-500 max-w-2xl mx-auto">
               Nothing to install on the devices you view it on, and no app store required. You can even have multiple screens throughout the house with different dashboard setups!
             </p>
+            <div className="mt-10 text-center">
+              <a
+                href="https://github.com/jherforth/HomeGlow/blob/main/docs/guides/first-time-setup.md"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 bg-blue-800 hover:bg-blue-900 text-white px-8 py-4 rounded-2xl text-lg font-bold transition-all shadow-xl shadow-blue-900/20"
+              >
+                New to this? Follow the step-by-step setup guide <ArrowRight className="w-5 h-5" />
+              </a>
+              <p className="mt-4 text-sm text-zinc-500">Plain English, no technical background assumed — written for people switching from Skylight, Hearth, or Cozyla.</p>
+            </div>
           </div>
         </section>
 
@@ -478,10 +498,20 @@ const App = () => {
                         referrerPolicy="no-referrer"
                       />
                       <p className="text-3xl font-bold mb-4">Self-Hosted Freedom.</p>
-                      <p className="text-zinc-500">Deploy in seconds with Docker.</p>
-                      <div className="mt-10 p-4 bg-zinc-800 rounded-2xl font-mono text-sm text-yellow-400 border border-zinc-700">
-                        docker pull jherforth/homeglow:latest
+                      <p className="text-zinc-500">Deploy in minutes with Docker Compose.</p>
+                      <p className="mt-8 text-xs font-bold tracking-widest uppercase text-zinc-500">For Docker / tech-savvy users</p>
+                      <div className="mt-3 p-4 bg-zinc-800 rounded-2xl font-mono text-xs text-yellow-400 border border-zinc-700 text-left break-all select-all">
+                        curl -O https://raw.githubusercontent.com/jherforth/HomeGlow/main/docker-compose.yml<br />
+                        docker compose up -d
                       </div>
+                      <a
+                        href="https://github.com/jherforth/HomeGlow/blob/main/docs/guides/first-time-setup.md"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-5 inline-flex items-center gap-2 text-yellow-400 hover:text-yellow-300 font-semibold"
+                      >
+                        Never used a terminal? Follow the plain-English setup guide <ArrowRight className="w-4 h-4" />
+                      </a>
                       <p className="text-zinc-500 mt-8">Deploy a container with Proxmox.</p>
                       <div className="mt-4 p-4 bg-zinc-800 rounded-2xl font-mono text-xs text-yellow-400 border border-zinc-700 text-left break-all select-all">
                         bash -c "$(curl -fsSL https://raw.githubusercontent.com/jherforth/HomeGlow/main/proxmox/install-homeglow.sh)"
@@ -530,6 +560,14 @@ const App = () => {
                       skylight: '$79/yr', 
                       hearth: '$108/yr', 
                       cozyla: '$0 - $80/yr',
+                      highlight: true 
+                    },
+                    { 
+                      name: 'Chore Stars, Meals & Photos', 
+                      home: 'Included, Free', 
+                      skylight: 'Plus Subscription', 
+                      hearth: 'Subscription', 
+                      cozyla: 'Subscription',
                       highlight: true 
                     },
                     { 
@@ -623,10 +661,10 @@ const App = () => {
                 },
                 {
                   title: 'Documentation',
-                  desc: 'Need help setting up? Our community-maintained Wiki has you covered.',
+                  desc: 'New here? Our plain-English setup guide walks you through it step by step.',
                   icon: Code,
-                  link: 'https://github.com/jherforth/HomeGlow/wiki',
-                  label: 'Read Wiki'
+                  link: 'https://github.com/jherforth/HomeGlow/blob/main/docs/guides/first-time-setup.md',
+                  label: 'Setup Guide'
                 },
                 {
                   title: 'Discord Chat',
